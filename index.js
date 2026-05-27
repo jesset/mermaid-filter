@@ -10,8 +10,15 @@ const fs = require('fs')
 const tmpObj = tmp.fileSync({ mode: 0o644, prefix: 'mermaid-filter-', postfix: '.err' })
 const errorLog = fs.createWriteStream(tmpObj.name)
 
-pandoc.toJSONFilter(function (ele,format,meta) {
-  // Redirect stderr to a globally created writeable stream
-  process.stderr.write = errorLog.write.bind(errorLog)
-  return utils.mermaid(ele.t, ele.c, format, meta)
+// Pre-load beautiful-mermaid (ESM-only), graceful degradation if not installed
+const beautifulMermaidReady = import('beautiful-mermaid')
+  .then(mod => { global.__beautifulMermaid = mod })
+  .catch(() => { global.__beautifulMermaid = null })
+
+beautifulMermaidReady.then(() => {
+  pandoc.toJSONFilter(function (ele, format, meta) {
+    // Redirect stderr to a globally created writeable stream
+    process.stderr.write = errorLog.write.bind(errorLog)
+    return utils.mermaid(ele.t, ele.c, format, meta, global.__beautifulMermaid)
+  })
 })
