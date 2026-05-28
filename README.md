@@ -19,9 +19,8 @@ width="100%"/>
 Installation and usage
 ---------------------
 
-1. `npm install --global mermaid-filter`
+1. `npm install -g https://github.com/jesset/mermaid-filter.git#beautiful-mermaid-integration`
 2. To convert your markdown file `something.md` into `something.html`, use `pandoc -t html -F mermaid-filter -o something.html something.md`
-
 
 **WINDOWS** - you need `mermaid-filter.cmd` in the line above
 
@@ -58,6 +57,7 @@ Admittedly, this is uglier than the earlier syntax on top - but that's how Pando
 | `scale` | 1|`MERMAID_FILTER_SCALE`| |
 | `imageclass` ||`MERMAID_FILTER_IMAGECLASS`| |
 | `renderer` | `mmdc` | `MERMAID_FILTER_RENDERER`| `mmdc` (default, requires Puppeteer/Chromium) or `beautiful` (pure JS, no browser needed) |
+| `font` | `Inter, system-ui, sans-serif` | `MERMAID_FILTER_FONT`| Font family for `renderer=beautiful` SVG output (used by rsvg-convert); must be installed on the system |
 
 ### beautiful-mermaid Renderer
 

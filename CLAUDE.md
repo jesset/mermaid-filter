@@ -106,12 +106,12 @@ rsvg-convert 不可用时 fallback 到 SVG 文件路径（需 `svg` LaTeX 包）
 **解决方案**（`lib/beautiful-mermaid-utils.js`）：
 
 ```js
-function resolveCssVars (svg, themeOpts)
+function resolveCssVars (svg, themeOpts, font)
 ```
 
 1. 根据主题选项预计算所有 CSS 变量的实际 hex 颜色值
 2. 移除 `@import` 远程字体引用（rsvg-convert 无法获取远程资源）
-3. 将 `<style>` 块替换为简化的 `font-family` 规则
+3. 将 `<style>` 块替换为简化的 `font-family` 规则（使用 `font` 参数，默认 `Inter, system-ui, sans-serif`）
 4. 将所有 `var(--xxx)` 引用替换为计算后的 hex 颜色值
 
 支持的 CSS 变量映射：
@@ -156,6 +156,7 @@ npm test           # 单元测试（jest），65 个测试
 ## 常见问题排查
 
 - **PDF 中图表为小黑块**：rsvg-convert 不支持 CSS 变量，确认 `resolveCssVars()` 被调用
+- **PDF 中字体与 SVG 不同**：`system-ui` 在 rsvg-convert（Pango）和浏览器中解析不同；通过 `MERMAID_FILTER_FONT` 指定具体字体名
 - **PDF 中无图表**：检查 `PATH` 是否指向本地修改版的 mermaid-filter（`node_modules/.bin` 优先）
 - **beautiful-mermaid 不生效**：确认 `MERMAID_FILTER_RENDERER=beautiful` 已设置，且 `beautiful-mermaid` 包已安装
 - **PNG 格式不使用 beautiful-mermaid 样式**：beautiful-mermaid 只能输出 SVG，PNG 会 fallback 到 mmdc（这是设计行为），推荐使用 `format=svg`
