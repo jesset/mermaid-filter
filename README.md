@@ -1,4 +1,4 @@
-Sequence and Graph diagrams in your markdown files!
+Sequence and Graph diagrams in your markdown files
 =========================
 
 `mermaid-filter` is a pandoc filter that adds support for [mermaid](https://github.com/mermaid-js/mermaid) syntax diagrams in markdown.
@@ -11,7 +11,6 @@ Write your diagrams in fenced code blocks as usual like this:
         John-->>Alice: Great!
     ~~~
 
-
 and get this in rendered doc <img
 src="https://cdn.rawgit.com/raghur/mermaid-filter/master/img/diagram-1.svg"
 width="100%"/>
@@ -19,7 +18,7 @@ width="100%"/>
 Installation and usage
 ---------------------
 
-1. `npm install -g https://github.com/jesset/mermaid-filter.git#beautiful-mermaid-integration`
+1. `npm install -g https://github.com/jesset/mermaid-filter.git`
 2. To convert your markdown file `something.md` into `something.html`, use `pandoc -t html -F mermaid-filter -o something.html something.md`
 
 **WINDOWS** - you need `mermaid-filter.cmd` in the line above
@@ -43,7 +42,6 @@ Admittedly, this is uglier than the earlier syntax on top - but that's how Pando
     ```{.mermaid loc=img}
     // Your diagram code here
     ```
-
 
 | Option Name | default value | env var | Notes|
 |-------------|---------------|---------|------|
@@ -72,6 +70,7 @@ Set `renderer=beautiful` to use the [beautiful-mermaid](https://github.com/lukil
 **Unsupported types** (gantt, pie, mindmap, timeline, gitGraph, etc.) automatically fall back to mmdc.
 
 **Theme mapping**: mmdc theme names are mapped to beautiful-mermaid themes:
+
 - `default` → `zinc-light`
 - `dark` → `zinc-dark`
 - `forest` → `nord`
